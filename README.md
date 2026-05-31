@@ -55,5 +55,3 @@ Ensure Python 3.x is installed, then install the required libraries:
 **5. Launch the Application**
 Run the main Python file to start the interactive CLI:
 > `python Nexlify.py`
-
----
