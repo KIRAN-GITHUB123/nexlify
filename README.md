@@ -2,8 +2,6 @@
 
 Nexify DBMS is an enterprise-grade Relational Database Management System designed to unify human resources, sales, inventory, client relations, and performance tracking into a single, scalable framework. Built on a robust MySQL foundation and paired with a feature-rich Python application, this system successfully bridges the gap between strict database theory and practical, real-world utility.
 
----
-
 ## Key Features
 
 * **Comprehensive Database Architecture:** Powered by a carefully structured 27-table MySQL database covering all critical business operations.
@@ -14,8 +12,6 @@ Nexify DBMS is an enterprise-grade Relational Database Management System designe
 * **Workflow Automation:** Features automated task scheduling for routine operations, such as triggering low-stock alerts and scheduling monthly payrolls.
 * **Dynamic Reporting & Exporting:** Supports generating and exporting complex analytical reports into PDF, CSV, and Excel formats.
 * **Themed CLI Interface:** Offers a highly interactive command-line interface built with the `rich` library, supporting customizable themes (Dark, Light, Neon).
-
----
 
 ## Technology Stack
 
@@ -31,8 +27,6 @@ Nexify DBMS is an enterprise-grade Relational Database Management System designe
 | **Document Exporting** | `reportlab`, `xlsxwriter`, `csv` |
 | **Security** | `hashlib` (SHA-256) |
 
----
-
 ## Database Design Principles
 
 The database schema prioritizes data integrity and performance through rigorous design methodologies:
@@ -41,8 +35,6 @@ The database schema prioritizes data integrity and performance through rigorous 
 * **Calculated Denormalization:** Intentional denormalization is utilized in specific scenarios—such as storing `EMPLOYEE_COUNT` in the DEPARTMENTS table or calculating `TOTAL_AMOUNT` in sales—to optimize query performance and strike a balance between clean data and speed.
 * **Automated Triggers:** SQL triggers are implemented to automatically update inventory stock upon sales, change application statuses when an employee is hired, and log state changes to the audit table.
 * **Strategic Indexing:** Custom indexes are applied to frequently queried columns (like Emails, Dates of Purchase, and Job IDs) to ensure efficient data retrieval.
-
----
 
 ## Installation & Setup
 
