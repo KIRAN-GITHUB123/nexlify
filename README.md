@@ -1,10 +1,10 @@
-# Nexify DBMS v1.0
+# Nexify DBMS
 
 Nexify DBMS is an enterprise-grade Relational Database Management System designed to unify human resources, sales, inventory, client relations, and performance tracking into a single, scalable framework. Built on a robust MySQL foundation and paired with a feature-rich Python application, this system successfully bridges the gap between strict database theory and practical, real-world utility.
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
 * **Comprehensive Database Architecture:** Powered by a carefully structured 27-table MySQL database covering all critical business operations.
 * **Role-Based Access Control (RBAC):** Secure and distinct interfaces tailored for Admin, Manager, Employee, Client, and Applicant roles.
@@ -17,7 +17,7 @@ Nexify DBMS is an enterprise-grade Relational Database Management System designe
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Component | Technology / Library |
 | :--- | :--- |
@@ -33,7 +33,7 @@ Nexify DBMS is an enterprise-grade Relational Database Management System designe
 
 ---
 
-## 🗄️ Database Design Principles
+## Database Design Principles
 
 The database schema prioritizes data integrity and performance through rigorous design methodologies:
 
@@ -44,7 +44,7 @@ The database schema prioritizes data integrity and performance through rigorous 
 
 ---
 
-## 🔧 Installation & Setup
+## Installation & Setup
 
 **1. Clone the Repository**
 Download the project source files to your local machine.
