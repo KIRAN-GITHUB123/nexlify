@@ -33,21 +33,16 @@ Nexify DBMS is an enterprise-grade Relational Database Management System designe
 
 ## Technology Stack
 
-| Component | Technology / Library |
-| --- | --- |
-| **Database** | MySQL
-|
-| **Backend Language** | Python 3.x
-|
-| **Database Connector** | `mysql-connector-python`<br> |
-| **Data Manipulation** | `pandas`, `numpy`<br> |
-| **Machine Learning** | `scikit-learn`<br> |
-| **Data Visualization** | `matplotlib`, `seaborn`, `plotly`<br> |
-| **CLI & UI Formatting** | `rich`<br> |
-| **Document Exporting** | `reportlab`, `xlsxwriter`, `csv`<br> |
-| **Security** | `hashlib` (SHA-256)
-|
-
+Component,Technology / Library
+Database,MySQL
+Backend Language,Python 3.x
+Database Connector,mysql-connector-python
+Data Manipulation,"pandas, numpy"
+Machine Learning,scikit-learn
+Data Visualization,"matplotlib, seaborn, plotly"
+CLI & UI Formatting,rich
+Document Exporting,"reportlab, xlsxwriter, csv"
+Security,hashlib (SHA-256)
 
 ## Database Design Principles
 
