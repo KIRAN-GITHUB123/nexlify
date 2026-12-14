@@ -1,17 +1,57 @@
-# Nexify DBMS
+# Nexlify DBMS
 
-Nexify DBMS is an enterprise-grade Relational Database Management System designed to unify human resources, sales, inventory, client relations, and performance tracking into a single, scalable framework. Built on a robust MySQL foundation and paired with a feature-rich Python application, this system successfully bridges the gap between strict database theory and practical, real-world utility.
+> **Enterprise Relational Database System | Integrity Controls, RBAC & Predictive BI**
+> *A 27-table 3NF/BCNF MySQL architecture paired with a Python CLI featuring SHA-256 tamper-evident audit logging, role-based access control, and Scikit-Learn forecasting.*
+
+## Overview
+
+**Nexlify DBMS** is an enterprise-grade Relational Database Management System designed to unify human resources, sales, inventory, client relations, and performance tracking into a single, scalable framework. Built on a normalized **MySQL** foundation and paired with an interactive **Python** application, the system bridges strict relational database theory with practical operational controls, automated reporting, and predictive analytics.
+
+## System Architecture & Integrity Flow
+
+```text
+┌─────────────────────────┐     ┌─────────────────────────┐     ┌─────────────────────────┐
+│  Themed Python CLI      │ ──► │  RBAC Gatekeeper        │ ──► │  MySQL Core (27 Tables) │
+│  (rich: Dark/Light/Neon)│     │  (5 Operational Roles)  │     │  3NF/BCNF + SQL Triggers│
+└─────────────────────────┘     └─────────────────────────┘     └─────────────────────────┘
+                                                                             │
+┌─────────────────────────┐     ┌─────────────────────────┐                  │
+│  PDF / Excel / CSV      │ ◄── │  Scikit-Learn Forecast  │ ◄────────────────┤
+│  Reports & Charts       │     │  & Real-Time Analytics  │                  │
+└─────────────────────────┘     └─────────────────────────┘                  ▼
+                                                                ┌─────────────────────────┐
+                                                                │  SHA-256 Tamper-Evident │
+                                                                │  Immutable Audit Trail  │
+                                                                └─────────────────────────┘
+```
 
 ## Key Features
 
-* **Comprehensive Database Architecture:** Powered by a carefully structured 27-table MySQL database covering all critical business operations.
-* **Role-Based Access Control (RBAC):** Secure and distinct interfaces tailored for Admin, Manager, Employee, Client, and Applicant roles.
-* **AI-Powered Predictive Analytics:** Leverages machine learning (Linear Regression via Scikit-Learn) to automatically suggest inventory reorder levels and forecast 30-day sales trends.
-* **Immutable Audit Logging:** Implements a blockchain-inspired audit trail using SHA-256 cryptographic hashing to track every database insertion, update, and deletion securely.
-* **Interactive Visualizations:** Generates rich, real-time data charts including sales treemaps, budget utilization bar charts, and attendance heatmaps.
-* **Workflow Automation:** Features automated task scheduling for routine operations, such as triggering low-stock alerts and scheduling monthly payrolls.
-* **Dynamic Reporting & Exporting:** Supports generating and exporting complex analytical reports into PDF, CSV, and Excel formats.
-* **Themed CLI Interface:** Offers a highly interactive command-line interface built with the `rich` library, supporting customizable themes (Dark, Light, Neon).
+- **Comprehensive 27-Table Architecture:** Structured MySQL schema unifying HR, sales, inventory, client relations, and performance tracking.
+- **Role-Based Access Control (RBAC):** Enforces least-privilege separation across five distinct user interfaces: **Admin**, **Manager**, **Employee**, **Client**, and **Applicant**.
+- **Tamper-Evident Audit Logging:** Implements a blockchain-inspired audit trail using **SHA-256 cryptographic hashing** (`hashlib`) to record every `INSERT`, `UPDATE`, and `DELETE` operation.
+- **Predictive Analytics:** Uses **Linear Regression** (`scikit-learn`) to recommend inventory reorder thresholds and forecast 30-day sales trends.
+- **Interactive Visualizations:** Generates real-time operational charts, including sales treemaps, budget utilization bar charts, and attendance heatmaps.
+- **Workflow Automation:** Automates routine operational tasks such as low-stock alerts and monthly payroll scheduling.
+- **Dynamic Reporting & Export:** Compiles and exports structured analytical and audit reports to **PDF** (`reportlab`), **Excel** (`xlsxwriter`), and **CSV**.
+- **Themed CLI Interface:** Interactive terminal interface powered by `rich` with customizable themes (**Dark**, **Light**, **Neon**).
+
+## Database Design Principles
+
+The schema balances strict relational integrity with production query performance:
+
+- **Normalization Standard:** Normalized to **Third Normal Form (3NF)** and **Boyce-Codd Normal Form (BCNF)** across the core 27 tables to eliminate update anomalies and redundancy.
+- **Calculated Denormalization:** Applies controlled denormalization in targeted read-heavy paths—such as storing `EMPLOYEE_COUNT` in `DEPARTMENTS` and pre-calculating `TOTAL_AMOUNT` in sales—to optimize query latency.
+- **Automated SQL Triggers:** Enforces referential and business-logic integrity directly at the database layer—automatically adjusting inventory upon sales, updating applicant status on hire, and writing state transitions to the audit log.
+- **Strategic Indexing:** Applies targeted indexes on high-frequency lookup columns (e.g., `Email`, `Date of Purchase`, `Job ID`) to accelerate retrieval.
+
+## Security, DFIR & GRC Alignment
+
+Beyond standard CRUD functionality, Nexlify embeds core security and auditability controls:
+
+- **Forensic Log Integrity (DFIR / ISO 27001 `A.8.15`):** Hashing every state mutation with SHA-256 creates a tamper-evident audit trail, supporting post-incident reconstruction and unauthorized-modification detection.
+- **Least-Privilege Access Control (NIST CSF 2.0 `PROTECT` / ISO 27001 `A.5.15`):** Five-tier RBAC isolates administrative, managerial, employee, and external client/applicant actions to minimize privilege abuse.
+- **Automated Compliance Evidence:** Native SQL triggers paired with one-click PDF/Excel/CSV report exports ensure consistent, verifiable records for operational and financial audits.
 
 ## Technology Stack
 
@@ -25,33 +65,39 @@ Nexify DBMS is an enterprise-grade Relational Database Management System designe
 | **Data Visualization** | `matplotlib`, `seaborn`, `plotly` |
 | **CLI & UI Formatting** | `rich` |
 | **Document Exporting** | `reportlab`, `xlsxwriter`, `csv` |
-| **Security** | `hashlib` (SHA-256) |
-
-## Database Design Principles
-
-The database schema prioritizes data integrity and performance through rigorous design methodologies:
-
-* **Normalization Standard:** The vast majority of the 27 tables are normalized to the Third Normal Form (3NF) and Boyce-Codd Normal Form (BCNF) to eliminate redundancy.
-* **Calculated Denormalization:** Intentional denormalization is utilized in specific scenarios—such as storing `EMPLOYEE_COUNT` in the DEPARTMENTS table or calculating `TOTAL_AMOUNT` in sales—to optimize query performance and strike a balance between clean data and speed.
-* **Automated Triggers:** SQL triggers are implemented to automatically update inventory stock upon sales, change application statuses when an employee is hired, and log state changes to the audit table.
-* **Strategic Indexing:** Custom indexes are applied to frequently queried columns (like Emails, Dates of Purchase, and Job IDs) to ensure efficient data retrieval.
+| **Security & Integrity** | `hashlib` (SHA-256), MySQL Triggers, RBAC |
 
 ## Installation & Setup
 
-**1. Clone the Repository**
-Download the project source files to your local machine.
+### 1. Clone the Repository
 
-**2. Configure the Database**
-Execute the provided SQL script to build the schema, establish relationships, and define triggers:
-> Import the schema into your MySQL instance to create the `nexlify` database.
+```bash
+git clone [https://github.com/KIRAN-GITHUB123/nexlify.git](https://github.com/KIRAN-GITHUB123/nexlify.git)
+cd nexlify
+```
 
-**3. Set Environment Variables**
-Configure your database credentials (Host, User, Password, Database) within the Python script's `DB_CONFIG` dictionary or via a `.env` file.
+### 2. Configure the Database
 
-**4. Install Dependencies**
-Ensure Python 3.x is installed, then install the required libraries:
-> `pip install mysql-connector-python pandas numpy scikit-learn matplotlib seaborn plotly rich reportlab xlsxwriter python-dotenv`
+Import the provided SQL schema into your MySQL instance to create the `nexlify` database, table relationships, indexes, and triggers:
 
-**5. Launch the Application**
-Run the main Python file to start the interactive CLI:
-> `python Nexlify.py`
+```bash
+mysql -u <username> -p < schema.sql
+```
+
+### 3. Set Environment Variables
+
+Configure your MySQL credentials (`HOST`, `USER`, `PASSWORD`, `DATABASE`) in a `.env` file or inside the `DB_CONFIG` dictionary in `Nexlify.py`.
+
+### 4. Install Dependencies
+
+Ensure Python 3.x is installed, then install the required packages:
+
+```bash
+pip install mysql-connector-python pandas numpy scikit-learn matplotlib seaborn plotly rich reportlab xlsxwriter python-dotenv
+```
+
+### 5. Launch the Application
+
+```bash
+python Nexlify.py
+```
